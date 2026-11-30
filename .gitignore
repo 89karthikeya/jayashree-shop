@@ -1,0 +1,22 @@
+# Dependencies
+node_modules
+node_modules/
+
+
+# Production build output
+dist/
+
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Local runtime data
+data/
+.firebase/

@@ -1,0 +1,157 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Admin check helper
+    function isAdmin() {
+      return request.auth != null && (
+        request.auth.token.email == 'designerjayashree9@gmail.com' ||
+        request.auth.token.email == 'admin@jayashreefashion.com' ||
+        request.auth.token.email == 'admin@example.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.token.email))
+      );
+    }
+
+    // Users collection
+    match /users/{userId} {
+      allow read: if request.auth != null && (request.auth.uid == userId || isAdmin());
+      allow create, update: if request.auth != null && (request.auth.uid == userId || isAdmin());
+      allow delete: if isAdmin();
+    }
+
+    // Products collection (public read, admin write)
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Dynamic Catalog & Catalogue collections (public read, studio write for cross-browser sync)
+    match /catalog/{docId} {
+      allow read: if true;
+      allow write: if true;
+    }
+    match /catalogue/{docId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Orders collection
+    match /orders/{orderId} {
+      allow read: if request.auth != null && (
+        resource.data.userId == request.auth.uid || 
+        resource.data.customerEmail == request.auth.token.email || 
+        isAdmin()
+      );
+      allow create: if request.auth != null && (
+        request.resource.data.userId == request.auth.uid || 
+        request.resource.data.customerEmail == request.auth.token.email ||
+        isAdmin()
+      );
+      allow update: if isAdmin() || (
+        request.auth != null && 
+        (resource.data.userId == request.auth.uid || resource.data.customerEmail == request.auth.token.email) &&
+        request.resource.data.status == 'Cancelled' &&
+        (request.resource.data.cancelledBy == 'customer' || request.resource.data.cancelledBy == 'Customer') &&
+        !(resource.data.status in ['Shipped', 'Out for Delivery', 'Delivered', 'Cancelled']) &&
+        (
+          !(resource.data.createdAt is timestamp) ||
+          request.time <= resource.data.createdAt + duration.value(24, 'h')
+        )
+      );
+      allow delete: if isAdmin();
+    }
+
+    // Delivery Data
+    match /deliveryData/{docId} {
+      allow read: if docId == 'config' || isAdmin() || (
+        request.auth != null && (
+          resource.data.userId == request.auth.uid ||
+          resource.data.customerEmail == request.auth.token.email
+        )
+      );
+      allow create: if request.auth != null || isAdmin();
+      allow update, delete: if isAdmin();
+    }
+
+    // Enquiries
+    match /enquiries/{enquiryId} {
+      allow create: if true;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Customisation Requests & Customisations
+    match /customisationRequests/{requestId} {
+      allow create: if true;
+      allow read: if isAdmin() || (
+        request.auth != null && (
+          resource.data.userId == request.auth.uid ||
+          resource.data.email == request.auth.token.email
+        )
+      );
+      allow update: if isAdmin() || (
+        request.auth != null && (
+          resource.data.userId == request.auth.uid ||
+          resource.data.email == request.auth.token.email
+        ) &&
+        request.resource.data.status == 'Cancelled' &&
+        (request.resource.data.cancelledBy == 'customer' || request.resource.data.cancelledBy == 'Customer') &&
+        !(resource.data.status in ['Shipped', 'Out for Delivery', 'Delivered', 'Cancelled'])
+      );
+      allow delete: if isAdmin();
+    }
+    match /customisations/{requestId} {
+      allow create: if true;
+      allow read: if isAdmin() || (
+        request.auth != null && (
+          resource.data.userId == request.auth.uid ||
+          resource.data.email == request.auth.token.email
+        )
+      );
+      allow update: if isAdmin() || (
+        request.auth != null && (
+          resource.data.userId == request.auth.uid ||
+          resource.data.email == request.auth.token.email
+        ) &&
+        request.resource.data.status == 'Cancelled' &&
+        (request.resource.data.cancelledBy == 'customer' || request.resource.data.cancelledBy == 'Customer') &&
+        !(resource.data.status in ['Shipped', 'Out for Delivery', 'Delivered', 'Cancelled'])
+      );
+      allow delete: if isAdmin();
+    }
+
+    // Help Requests & Help
+    match /helpRequests/{helpId} {
+      allow create: if true;
+      allow read: if isAdmin() || (
+        request.auth != null && (
+          resource.data.userId == request.auth.uid ||
+          resource.data.email == request.auth.token.email
+        )
+      );
+      allow update, delete: if isAdmin();
+    }
+    match /help/{helpId} {
+      allow create: if true;
+      allow read: if isAdmin() || (
+        request.auth != null && (
+          resource.data.userId == request.auth.uid ||
+          resource.data.email == request.auth.token.email
+        )
+      );
+      allow update, delete: if isAdmin();
+    }
+
+    // Admin whitelist collection
+    match /admins/{adminId} {
+      allow read: if request.auth != null;
+      allow write: if isAdmin();
+    }
+
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

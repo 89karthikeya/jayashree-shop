@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- SECURITY: Content Security Policy & Security Headers (VULN-14 & VULN-15) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://accounts.google.com https://www.google.com https://checkout.razorpay.com https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://firebasestorage.googleapis.com https://lh3.googleusercontent.com https://*.googleusercontent.com https://*.google.com https://ssl.gstatic.com https://www.gstatic.com; connect-src 'self' https://*.googleapis.com https://*.firebaseapp.com https://*.firebaseio.com wss://*.firebaseio.com https://accounts.google.com https://www.google.com https://api.razorpay.com https://script.google.com https://jayashree.shop https://www.jayashree.shop; frame-src 'self' https://checkout.razorpay.com https://accounts.google.com https://*.firebaseapp.com https://jayashree-fashion-106ad.firebaseapp.com https://www.google.com https://jayashree.shop https://www.jayashree.shop; object-src 'none'; base-uri 'self'; form-action 'self' https://accounts.google.com;" />
+  <meta http-equiv="X-Frame-Options" content="DENY" />
+  <title>Jayashree — Fashion Designer Catalogue</title>
+  <meta name="description" content="Fashion designer catalogue and customisation for women, kids, bridal, ethnic, and western wear with help centre." />
+  <meta property="og:title" content="Jayashree — Fashion Designer Catalogue" />
+  <meta property="og:description" content="Fashion designer catalogue and customisation for women, kids, bridal, ethnic, and western wear with help centre." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/authPreload.js"></script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
+</head>
+<body>
+  <nav class="nav" id="nav">
+    <a href="#/" class="nav-brand" data-link="#/">Jayashree</a>
+    <div class="nav-links" id="navLinks">
+      <a href="#/" data-link="#/">Home</a>
+      <a href="#/women" data-link="#/women">Women</a>
+      <a href="#/kids" data-link="#/kids">Kids</a>
+      <a href="#/bridal" data-link="#/bridal">Bridal</a>
+      <a href="#/ethnic" data-link="#/ethnic">Ethnic</a>
+      <a href="#/western" data-link="#/western">Western</a>
+      <a href="#/customisation" data-link="#/customisation">Customisation</a>
+      <a href="#/help" data-link="#/help">Help</a>
+    </div>
+    <div class="nav-right">
+      <div class="nav-action-pill">
+        <button type="button" class="nav-auth-btn" id="openAuthBtn" aria-label="Login">
+          <span class="nav-auth-logged-out" id="navAuthLoggedOut">
+            <svg class="nav-user-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span class="auth-btn-label">Login</span>
+          </span>
+          <span class="nav-auth-logged-in" id="navAuthLoggedIn">
+            <span class="nav-profile-avatar" id="navProfileAvatar" title="Your Account"></span>
+          </span>
+        </button>
+        <span class="nav-pill-divider" aria-hidden="true"></span>
+        <a href="#/customisation" class="nav-enquire-btn" data-link="#/customisation">Enquire</a>
+      </div>
+      <button class="nav-menu" id="navMenuBtn" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-inner">
+      <div class="mobile-menu-header">
+        <span class="mobile-menu-brand">Jayashree</span>
+        <button type="button" class="mobile-menu-close" id="mobileMenuClose" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <nav class="mobile-menu-nav">
+        <a href="#/" class="mobile-menu-link" data-link="#/"><span>Home</span><span class="link-arrow">→</span></a>
+        <a href="#/women" class="mobile-menu-link" data-link="#/women"><span>Women</span><span
+            class="link-arrow">→</span></a>
+        <a href="#/kids" class="mobile-menu-link" data-link="#/kids"><span>Kids</span><span
+            class="link-arrow">→</span></a>
+        <a href="#/bridal" class="mobile-menu-link" data-link="#/bridal"><span>Bridal</span><span
+            class="link-arrow">→</span></a>
+        <a href="#/ethnic" class="mobile-menu-link" data-link="#/ethnic"><span>Ethnic</span><span
+            class="link-arrow">→</span></a>
+        <a href="#/western" class="mobile-menu-link" data-link="#/western"><span>Western</span><span
+            class="link-arrow">→</span></a>
+        <a href="#/customisation" class="mobile-menu-link" data-link="#/customisation"><span>Customisation</span><span
+            class="link-arrow">→</span></a>
+        <a href="#/help" class="mobile-menu-link" data-link="#/help"><span>Help</span><span
+            class="link-arrow">→</span></a>
+      </nav>
+      <div class="mobile-menu-footer">
+        <button type="button" class="mobile-menu-auth-btn" id="mobileAuthBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span class="mobile-auth-label">Login / Sign Up</span>
+        </button>
+        <a href="#/customisation" class="mobile-menu-cta" data-link="#/customisation"><span>Enquire</span> <span class="btn-arrow">→</span></a>
+      </div>
+    </div>
+  </div>
+  <main class="page active" data-page="home">
+    <section class="hero">
+      <div class="hero-bg">
+        <div class="blob b1"></div>
+        <div class="blob b2"></div>
+        <div class="blob b3"></div>
+      </div>
+      <!-- NEW: Passport-size fashion image strip -->
+      <div class="hero-image-strip">
+        <div class="hero-strip-track">
+          <img src="/Homepage Images/h1.webp" alt="Fashion 1"
+            class="strip-img" loading="lazy">
+          <img src="/Homepage Images/h2.webp" alt="Fashion 2"
+            class="strip-img" loading="lazy">
+          <img src="/Homepage Images/h3.webp" alt="Fashion 3"
+            class="strip-img" loading="lazy">
+          <img src="/Homepage Images/h4.webp" alt="Fashion 4"
+            class="strip-img" loading="lazy">
+          <img src="/Homepage Images/h5.webp" alt="Fashion 5"
+            class="strip-img" loading="lazy">
+          <img src="/Homepage Images/h6.webp" alt="Fashion 6"
+            class="strip-img" loading="lazy">
+        </div>
+      </div>
+      <!-- END NEW -->
+      <div class="hero-text">
+        <h1>Designed for you.<br>Made to be yours.</h1>
+        <div class="hero-meta">
+          <div>
+            <div class="label">DESIGNER</div>
+            <div class="value">Jayashree</div>
+          </div>
+          <div>
+            <div class="label">EXPERIENCE</div>
+            <div class="value">3+ years</div>
+          </div>
+          <div>
+            <div class="label">OUTFITS CRAFTED</div>
+            <div class="value">1000+</div>
+          </div>
+        </div>
+        <div class="hero-ctas">
+          <button type="button" class="view-collection-btn" id="openPopupBtn">
+            <span class="circle-layer circle-1"></span>
+            <span class="circle-layer circle-2"></span>
+            <span class="circle-layer circle-3"></span>
+            <span class="btn-text-default"><span>View Collection</span> <span class="btn-arrow">→</span></span>
+            <span class="btn-text-hover"><span>Explore</span> <span class="btn-arrow">→</span></span>
+          </button>
+          <a href="#/customisation" class="btn-secondary" data-link="#/customisation"><span>Customise your outfit</span> <span class="btn-arrow">→</span></a>
+        </div>
+      </div>
+    </section>
+    <section class="cat-intro">
+      <div class="blob b1"></div>
+      <div class="blob b2"></div>
+      <div class="section-head">
+        <h3>Explore the collections</h3>
+        <p>Explore our collections across women, kids, bridal, ethnic and western wear.</p>
+      </div>
+      <div class="cat-buttons">
+        <a href="#/women" class="cat-btn" data-link="#/women">Women's Wear</a>
+        <a href="#/kids" class="cat-btn" data-link="#/kids">Kids' Wear</a>
+        <a href="#/bridal" class="cat-btn" data-link="#/bridal">Bridal Wear</a>
+        <a href="#/ethnic" class="cat-btn" data-link="#/ethnic">Ethnic Wear</a>
+        <a href="#/western" class="cat-btn" data-link="#/western">Western Wear</a>
+      </div>
+      <div class="marquee-container">
+        <div class="marquee-track">
+          <div class="marquee-card"><img src="/Womens Wear/120.webp"
+              alt="Women's fashion"></div>
+          <div class="marquee-card"><img src="/Kids Wear/53.webp"
+              alt="Kids' fashion"></div>
+          <div class="marquee-card"><img src="/Bridal Wear/16.webp"
+              alt="Bridal fashion"></div>
+          <div class="marquee-card"><img src="/Ethnic Wear/36.webp"
+              alt="Ethnic fashion"></div>
+          <div class="marquee-card"><img src="/Western Wear/100.webp"
+              alt="Western fashion"></div>
+          <div class="marquee-card"><img src="/Womens Wear/120.webp"
+              alt="Women's fashion"></div>
+          <div class="marquee-card"><img src="/Kids Wear/53.webp"
+              alt="Kids' fashion"></div>
+          <div class="marquee-card"><img src="/Bridal Wear/16.webp"
+              alt="Bridal fashion"></div>
+          <div class="marquee-card"><img src="/Ethnic Wear/36.webp"
+              alt="Ethnic fashion"></div>
+          <div class="marquee-card"><img src="/Western Wear/100.webp"
+              alt="Western fashion"></div>
+        </div>
+      </div>
+    </section>
+    <section class="section"
+      style="background:var(--espresso);color:var(--ivory);text-align:center;padding:110px 24px 120px;">
+      <div class="content" style="position:relative;z-index:1;max-width:1100px;margin:0 auto;">
+        <h2
+          style="font-size:clamp(48px,6vw,82px);line-height:1.05;letter-spacing:-0.035em;color:var(--ivory);margin:0 auto 36px;font-weight:400;">
+          Create Yours</h2>
+        <p
+          style="color:var(--taupe);font-size:clamp(15px,1.4vw,18px);line-height:1.65;max-width:650px;margin:0 auto 42px;">
+          Choose your design, fabric, colour and size. We will help you make an outfit that fits you perfectly.</p>
+        <a href="#/customisation" class="btn-primary" data-link="#/customisation"
+          style="display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--ivory);color:var(--espresso);padding:20px 34px;min-width:280px;border-radius:999px;text-decoration:none;line-height:1;"><span>Create
+          your outfit</span> <span class="btn-arrow">→</span></a>
+      </div>
+    </section>
+  </main>
+  <main class="page" data-page="women">
+    <div class="back-bar"><button type="button" class="back-home" onclick="handleBack()"
+        style="padding-left:0;">← Back</button></div>
+    <section class="cat-hero">
+      <div class="blob"></div>
+      <h1>Women's Wear</h1>
+      <div class="sub">Clothes designed for everyday wear and special occasions.</div>
+    </section>
+    <div class="subcat-nav" id="women-subcat-nav"></div>
+    <div class="catalogue-wrap">
+      <div class="catalogue-grid" id="women-grid"></div>
+    </div>
+  </main>
+  <main class="page" data-page="kids">
+    <div class="back-bar"><button type="button" class="back-home" onclick="handleBack()"
+        style="padding-left:0;">← Back</button></div>
+    <section class="cat-hero">
+      <div class="blob"></div>
+      <h1>Kids' Wear</h1>
+      <div class="sub">Cute and comfortable clothes for kids.</div>
+    </section>
+    <div class="subcat-nav" id="kids-subcat-nav"></div>
+    <div class="catalogue-wrap">
+      <div class="catalogue-grid" id="kids-grid"></div>
+    </div>
+  </main>
+  <main class="page" data-page="bridal">
+    <div class="back-bar"><button type="button" class="back-home" onclick="handleBack()"
+        style="padding-left:0;">← Back</button></div>
+    <section class="cat-hero">
+      <div class="blob"></div>
+      <h1>Bridal Wear</h1>
+      <div class="sub">Special clothes for weddings and celebrations.</div>
+    </section>
+    <div class="subcat-nav" id="bridal-subcat-nav"></div>
+    <div class="catalogue-wrap">
+      <div class="catalogue-grid" id="bridal-grid"></div>
+    </div>
+  </main>
+  <main class="page" data-page="ethnic">
+    <div class="back-bar"><button type="button" class="back-home" onclick="handleBack()"
+        style="padding-left:0;">← Back</button></div>
+    <section class="cat-hero">
+      <div class="blob"></div>
+      <h1>Ethnic Wear</h1>
+      <div class="sub">Traditional clothes with a modern touch.</div>
+    </section>
+    <div class="subcat-nav" id="ethnic-subcat-nav"></div>
+    <div class="catalogue-wrap">
+      <div class="catalogue-grid" id="ethnic-grid"></div>
+    </div>
+  </main>
+  <main class="page" data-page="western">
+    <div class="back-bar"><button type="button" class="back-home" onclick="handleBack()"
+        style="padding-left:0;">← Back</button></div>
+    <section class="cat-hero">
+      <div class="blob"></div>
+      <h1>Western Wear</h1>
+      <div class="sub">Modern clothes for everyday wear and special occasions.</div>
+    </section>
+    <div class="subcat-nav" id="western-subcat-nav"></div>
+    <div class="catalogue-wrap">
+      <div class="catalogue-grid" id="western-grid"></div>
+    </div>
+  </main>
+  <main class="page" data-page="customisation">
+    <div class="back-bar"><button type="button" class="back-home" onclick="handleBack()"
+        style="padding-left:0;">← Back</button></div>
+    <section class="cat-hero">
+      <div class="blob"></div>
+      <div class="label">Customisation</div>
+      <h1>Your idea. Your design. Your outfit.</h1>
+      <div class="sub">Tell us what you want and we will help create your outfit.</div>
+    </section>
+    <section class="enquiry">
+      <div class="enquiry-wrap">
+        <div id="customisation-summary" style="display: none;"></div>
+        <form class="form-grid" id="enquiryForm" novalidate>
+          <!-- 1. FULL NAME * -->
+          <div class="form-field full">
+            <label for="f-name">FULL NAME <span class="req">*</span></label>
+            <input type="text" id="f-name" name="name" required placeholder="Enter your full name">
+            <span class="field-error" id="nameError" style="display: none;">Please enter your full name</span>
+          </div>
+
+          <!-- 2. CONTACT NUMBER * -->
+          <div class="form-field full">
+            <label for="f-phone">CONTACT NUMBER <span class="req">*</span></label>
+            <div class="phone-input-group" id="phoneInputGroup">
+              <div class="country-code-picker" id="countryCodePicker" title="Choose country code">
+                <span class="country-code-flag" id="countryFlagDisplay" aria-hidden="true">🇮🇳</span>
+                <span class="country-code-dial" id="countryDialDisplay">+91</span>
+                <svg class="country-code-arrow" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6"/>
+                </svg>
+                <select id="f-country-code" name="countryCode" aria-label="Select Country Code" class="country-code-select">
+                  <option value="+91" data-flag="🇮🇳" selected>🇮🇳 India (+91)</option>
+                  <option value="+1" data-flag="🇺🇸">🇺🇸 United States (+1)</option>
+                  <option value="+44" data-flag="🇬🇧">🇬🇧 United Kingdom (+44)</option>
+                  <option value="+971" data-flag="🇦🇪">🇦🇪 United Arab Emirates (+971)</option>
+                  <option value="+1" data-flag="🇨🇦">🇨🇦 Canada (+1)</option>
+                  <option value="+61" data-flag="🇦🇺">🇦🇺 Australia (+61)</option>
+                  <option value="+65" data-flag="🇸🇬">🇸🇬 Singapore (+65)</option>
+                  <option value="+60" data-flag="🇲🇾">🇲🇾 Malaysia (+60)</option>
+                  <option value="+966" data-flag="🇸🇦">🇸🇦 Saudi Arabia (+966)</option>
+                  <option value="+974" data-flag="🇶🇦">🇶🇦 Qatar (+974)</option>
+                  <option value="+965" data-flag="🇰🇼">🇰🇼 Kuwait (+965)</option>
+                  <option value="+968" data-flag="🇴🇲">🇴🇲 Oman (+968)</option>
+                  <option value="+973" data-flag="🇧🇭">🇧🇭 Bahrain (+973)</option>
+                  <option value="+49" data-flag="🇩🇪">🇩🇪 Germany (+49)</option>
+                  <option value="+33" data-flag="🇫🇷">🇫🇷 France (+33)</option>
+                  <option value="+64" data-flag="🇳🇿">🇳🇿 New Zealand (+64)</option>
+                  <option value="+90" data-flag="🇹🇷">🇹🇷 Turkey (+90)</option>
+                  <option value="+27" data-flag="🇿🇦">🇿🇦 South Africa (+27)</option>
+                  <option value="+94" data-flag="🇱🇰">🇱🇰 Sri Lanka (+94)</option>
+                  <option value="+880" data-flag="🇧🇩">🇧🇩 Bangladesh (+880)</option>
+                  <option value="+977" data-flag="🇳🇵">🇳🇵 Nepal (+977)</option>
+                </select>
+              </div>
+              <div class="phone-input-divider" aria-hidden="true"></div>
+              <input type="tel" id="f-phone" name="phone" required placeholder="98765 43210" autocomplete="tel-national" inputmode="numeric">
+            </div>
+            <span class="field-error" id="phoneError" style="display: none;">Please enter a valid 10-digit mobile number</span>
+          </div>
+
+          <!-- 3. 🎨 COLOUR -->
+          <div class="form-field full">
+            <label for="f-colour">🎨 COLOUR</label>
+            <input type="text" id="f-colour" name="colour" placeholder="Tell us the colour or colour combination">
+          </div>
+
+          <!-- 4. 🧵 FABRIC -->
+          <div class="form-field full">
+            <label for="f-fabric">🧵 FABRIC</label>
+            <input type="text" id="f-fabric" name="fabric" placeholder="Tell us the fabric you prefer">
+          </div>
+
+          <!-- 5. 👗 DESIGN -->
+          <div class="form-field full">
+            <label for="f-design">👗 DESIGN</label>
+            <textarea id="f-design" name="design" rows="4" placeholder="Describe the design you have in mind"></textarea>
+          </div>
+
+          <!-- 6. 📐 MEASUREMENTS -->
+          <div class="form-field full">
+            <label for="f-measurements">📐 MEASUREMENTS</label>
+            <textarea id="f-measurements" name="measurements" rows="3" placeholder="Enter your measurements or describe the fit you want"></textarea>
+          </div>
+
+          <!-- 7. ✨ EMBELLISHMENTS -->
+          <div class="form-field full">
+            <label for="f-embellishment">✨ EMBELLISHMENTS</label>
+            <textarea id="f-embellishment" name="embellishment" rows="3" placeholder="Tell us about any embroidery, beads, lace, sequins or other details you want"></textarea>
+          </div>
+
+          <!-- 8. ADDITIONAL INFORMATION -->
+          <div class="form-field full">
+            <label for="f-requirements">ADDITIONAL INFORMATION</label>
+            <textarea id="f-requirements" name="requirements" rows="4" placeholder="Anything else you'd like us to know?"></textarea>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="form-submit">
+            <button type="submit" id="enquirySubmitBtn"><span>Submit Enquiry</span> <span class="btn-arrow">→</span></button>
+          </div>
+          <div class="form-note">We will reply within 24–48 hours to talk about your design.</div>
+        </form>
+        <div class="form-success" id="formSuccess">
+          <div class="form-success-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="form-success-check">
+              <path d="M20 6L9 17l-5-5"/>
+            </svg>
+          </div>
+          <h3>Thank you. We’ve received your customisation request.</h3>
+          <p class="form-success-sub">Our team will review your details and get back to you within 24–48 hours to discuss your custom design.</p>
+          <div class="form-success-actions">
+            <button type="button" class="success-another-btn" id="successAnotherBtn">Send Another Request</button>
+            <button type="button" class="success-home-btn" id="successHomeBtn">Back to Home</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- HELP CENTRE PAGE -->
+  <main class="page" data-page="help">
+    <div class="back-bar"><button type="button" class="back-home" onclick="handleBack()"
+        style="padding-left:0;">← Back</button></div>
+    <section class="help-section">
+      <div class="help-wrap">
+        <div class="help-header">
+          <h1>How can we help?</h1>
+          <p class="help-sub">Tell us what you’re looking for, and we’ll help you find the right design.</p>
+        </div>
+        <div class="help-card" id="helpCard">
+          <form class="help-form" id="helpForm" novalidate>
+            <textarea id="helpText" name="helpText" placeholder="Tell us how we can help you..." rows="4"></textarea>
+            <div id="helpValidation" class="help-validation" style="display: none;">Please tell us how we can help.</div>
+            <div class="help-submit-container">
+              <button type="submit" class="help-submit-btn" id="helpSubmitBtn">Submit</button>
+            </div>
+          </form>
+          <div class="help-success" id="helpSuccess" style="display: none;">
+            <h3 class="help-success-title">Thank you. We’ve received your request.</h3>
+            <p class="help-success-sub">We’ll get back to you soon.</p>
+            <div class="help-success-action">
+              <button type="button" class="help-another-btn" id="helpAnotherBtn">Send Another Request</button>
+              <a href="#/" class="help-home-btn" id="helpHomeBtn" data-link="#/">Back to Home</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <main class="page admin-page" data-page="admin">
+    <!-- Admin Login View -->
+    <div id="adminLoginView" style="display: none;">
+      <div class="admin-login-container">
+        <h2>Jayashree Admin</h2>
+        <p>Owner Login</p>
+        <form id="adminLoginForm" autocomplete="off">
+          <div class="form-field">
+            <label>Email</label>
+            <input type="email" name="email" id="adminLoginEmail" required autocomplete="off">
+          </div>
+          <div class="form-field">
+            <label>Password</label>
+            <input type="password" name="password" id="adminLoginPassword" required autocomplete="new-password">
+          </div>
+          <button type="submit" id="adminLoginSubmitBtn" class="btn-primary" style="width: 100%; justify-content: center;">Login to Dashboard</button>
+          <div class="admin-error" id="adminError"></div>
+        </form>
+        <div style="margin-top: 20px; text-align: center;">
+          <a href="#/" class="admin-back-store-link" style="color: var(--muted); font-size: 13px; text-decoration: none;">← Return to Store</a>
+        </div>
+      </div>
+    </div>
+    <!-- Fashion Designer Atelier Loading Animation -->
+    <div id="adminDesignerLoader" class="admin-designer-loader" aria-hidden="true">
+      <div class="designer-loader-backdrop"></div>
+      <div class="designer-loader-card">
+        <div class="designer-atelier-icon-wrap">
+          <div class="designer-ambient-glow"></div>
+          <svg class="designer-fashion-svg" viewBox="0 0 160 160" width="130" height="130" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Delicate Outer Embroidery Rings -->
+            <circle cx="80" cy="80" r="74" stroke="rgba(197, 168, 128, 0.35)" stroke-width="1.5" stroke-dasharray="5 5" class="designer-stitch-ring" />
+            <circle cx="80" cy="80" r="68" stroke="url(#goldRingGrad)" stroke-width="1.2" class="designer-orbit-ring" />
+
+            <!-- Haute Couture Dressmaker Mannequin -->
+            <g class="designer-mannequin">
+              <!-- Wooden / Brass Finial Cap -->
+              <ellipse cx="80" cy="34" rx="4.5" ry="3" fill="#4A382A" stroke="#D4AF37" stroke-width="1" />
+              <path d="M78 37 L82 37 L83 44 L77 44 Z" fill="#4A382A" />
+
+              <!-- Tailored Torso / Linen Mannequin Body -->
+              <path d="M72 44 C67 50 63 60 64 72 C65 82 70 89 72 100 L88 100 C90 89 95 82 96 72 C97 60 93 50 88 44 Z" fill="url(#mannequinGrad)" stroke="#C5A880" stroke-width="1.5" />
+
+              <!-- Tailor Drape Seams & Princess Lines -->
+              <path d="M80 44 L80 100" stroke="rgba(212, 175, 55, 0.45)" stroke-width="1" stroke-dasharray="2 2" />
+              <path d="M68 76 Q80 80 92 76" stroke="#C5A880" stroke-width="1.2" fill="none" />
+              <path d="M70 88 Q80 91 90 88" stroke="#D4AF37" stroke-width="1" stroke-dasharray="3 2" fill="none" />
+
+              <!-- Stand Pole & Tripod Base -->
+              <path d="M80 100 L80 134" stroke="#4A382A" stroke-width="3" stroke-linecap="round" />
+              <path d="M80 134 L66 148 M80 134 L94 148 M80 132 L80 150" stroke="#4A382A" stroke-width="2.5" stroke-linecap="round" />
+            </g>
+
+            <!-- Golden Silk Thread Weaving around Mannequin -->
+            <path class="designer-thread-path" d="M30 76 C30 42, 62 24, 90 32 C118 40, 134 70, 120 100 C106 130, 52 126, 40 102 C28 78, 64 58, 96 64 C122 69, 134 94, 116 116" stroke="url(#threadGrad)" stroke-width="2.5" stroke-linecap="round" fill="none" />
+
+            <!-- Golden Sewing Needle with Eyelet -->
+            <g class="designer-needle-group">
+              <path d="M124 52 L146 30 C147.5 28.5, 150 28.5, 151.5 30 C153 31.5, 153 34, 151.5 35.5 L129.5 57.5 Z" fill="url(#needleGrad)" />
+              <path d="M124 52 L118 60 L126 54 Z" fill="#D4AF37" />
+              <ellipse cx="148" cy="33.5" rx="1.2" ry="2.8" transform="rotate(-45 148 33.5)" fill="#FBF6F0" />
+            </g>
+
+            <!-- Sparkling Haute Couture Crystals -->
+            <path class="designer-sparkle sp-1" d="M42 42 L44 36 L46 42 L52 44 L46 46 L44 52 L42 46 L36 44 Z" fill="#D4AF37" />
+            <path class="designer-sparkle sp-2" d="M124 116 L125 111 L127 116 L132 117 L127 119 L125 124 L124 119 L119 117 Z" fill="#C5A880" />
+            <path class="designer-sparkle sp-3" d="M112 36 L113 32 L115 36 L119 37 L115 38 L113 42 L112 38 L108 37 Z" fill="#F4ECE3" />
+
+            <!-- Definitions & Luxury Gradients -->
+            <defs>
+              <linearGradient id="mannequinGrad" x1="64" y1="44" x2="96" y2="100" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FDFBF7" />
+                <stop offset="45%" stop-color="#EFE6DC" />
+                <stop offset="100%" stop-color="#D4C0AD" />
+              </linearGradient>
+              <linearGradient id="threadGrad" x1="28" y1="26" x2="136" y2="126" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#E5C158" />
+                <stop offset="50%" stop-color="#D4AF37" />
+                <stop offset="100%" stop-color="#8F6F50" />
+              </linearGradient>
+              <linearGradient id="needleGrad" x1="118" y1="60" x2="152" y2="28" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#C5A880" />
+                <stop offset="40%" stop-color="#FFF8E7" />
+                <stop offset="100%" stop-color="#D4AF37" />
+              </linearGradient>
+              <linearGradient id="goldRingGrad" x1="12" y1="12" x2="148" y2="148" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="rgba(212, 175, 55, 0.6)" />
+                <stop offset="50%" stop-color="rgba(197, 168, 128, 0.2)" />
+                <stop offset="100%" stop-color="rgba(212, 175, 55, 0.5)" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <div class="designer-brand-title">JAYASHREE</div>
+        <div class="designer-atelier-label">HAUTE COUTURE ATELIER</div>
+
+        <div class="designer-progress-track">
+          <div class="designer-progress-bar"></div>
+        </div>
+
+        <div class="designer-status-text" id="adminDesignerStatusText">
+          <span class="designer-status-dot"></span>
+          <span class="designer-status-msg">Weaving Designer Studio...</span>
+        </div>
+      </div>
+    </div>
+    <!-- Admin Dashboard View (Matching Hand-Drawn Reference) -->
+    <div id="adminDashboardView" style="display: none;">
+      <div class="admin-dashboard-container">
+        <!-- Top bar with brand & logout -->
+        <div class="admin-top-bar">
+          <div class="admin-brand">Jayashree Admin</div>
+          <div class="admin-user-controls">
+            <button type="button" class="admin-logout-btn" id="adminLogoutBtn">Logout</button>
+          </div>
+        </div>
+        <!-- Clear Admin Navigation Tabs -->
+        <div class="admin-nav-bar" role="tablist" aria-label="Admin Navigation">
+          <button type="button" class="admin-nav-tab active" data-tab="orders" id="adminTabOrders" role="tab" aria-selected="true">
+            Orders
+          </button>
+          <button type="button" class="admin-nav-tab" data-tab="customisation" id="adminTabCustomisation" role="tab" aria-selected="false">
+            Customisation
+          </button>
+          <button type="button" class="admin-nav-tab" data-tab="help" id="adminTabHelp" role="tab" aria-selected="false">
+            Help
+          </button>
+        </div>
+        <!-- One Large Main Content Area from Sketch -->
+        <div class="admin-main-card">
+          <!-- Section 1: Orders -->
+          <div class="admin-section" id="adminSectionOrders">
+            <div id="adminOrdersContent"></div>
+          </div>
+          <!-- Section 2: Customisation -->
+          <div class="admin-section" id="adminSectionCustomisation" style="display: none;">
+            <div id="adminCustomisationContent"></div>
+          </div>
+          <!-- Section 3: Help -->
+          <div class="admin-section" id="adminSectionHelp" style="display: none;">
+            <div id="adminHelpContent"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <!-- Clean Modal for viewing Complete Customisation Request / Full Help Message -->
+  <div class="admin-modal-overlay" id="adminModalOverlay" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="admin-modal-card" id="adminModalCard">
+      <div class="admin-modal-header">
+        <h3 id="adminModalTitle">Details</h3>
+        <button type="button" class="admin-modal-close" id="adminModalCloseBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="admin-modal-body" id="adminModalBody"></div>
+    </div>
+  </div>
+  <div class="confirm-overlay" id="confirmOverlay">
+    <div class="confirm-dialog">
+      <h3 id="confirmTitle">Are you sure?</h3>
+      <p id="confirmMessage">This action cannot be undone.</p>
+      <div class="confirm-actions">
+        <button type="button" class="confirm-cancel" id="confirmCancel">Cancel</button>
+        <button type="button" class="confirm-action" id="confirmOk">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Order Cancellation Confirmation Modal -->
+  <div class="admin-modal-overlay" id="adminCancelModalOverlay" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="adminCancelModalTitle">
+    <div class="admin-modal-card admin-cancel-modal-card" id="adminCancelModalCard">
+      <div class="admin-modal-header">
+        <h3 id="adminCancelModalTitle">Cancel Order Confirmation</h3>
+        <button type="button" class="admin-modal-close" id="adminCancelModalCloseBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="admin-cancel-modal-body">
+        <div class="admin-cancel-warning-banner">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C5221F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <div>
+            <strong>Are you sure you want to cancel this order?</strong>
+            <p>This will mark the order as Cancelled. Estimated delivery and payment details will be hidden from the customer's My Orders page.</p>
+          </div>
+        </div>
+
+        <div class="admin-cancel-order-summary">
+          <div class="admin-cancel-summary-row">
+            <span class="admin-cancel-label" id="adminCancelNumberLabel">Order Number:</span>
+            <span class="admin-cancel-val" id="adminCancelOrderNum">—</span>
+          </div>
+          <div class="admin-cancel-summary-row">
+            <span class="admin-cancel-label">Customer Name:</span>
+            <span class="admin-cancel-val" id="adminCancelCustName">—</span>
+          </div>
+          <div class="admin-cancel-summary-row">
+            <span class="admin-cancel-label">Customer Email:</span>
+            <span class="admin-cancel-val" id="adminCancelCustEmail">—</span>
+          </div>
+          <div class="admin-cancel-summary-row">
+            <span class="admin-cancel-label" id="adminCancelProductLabel">Product:</span>
+            <span class="admin-cancel-val" id="adminCancelProduct">—</span>
+          </div>
+        </div>
+
+        <div class="admin-cancel-email-box">
+          <div class="admin-cancel-email-header">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <span>Customer Email Notification</span>
+          </div>
+          <p class="admin-cancel-email-desc">Send an automated cancellation notice from <strong>designerjayashree9@gmail.com</strong> to the customer's registered email address.</p>
+        </div>
+
+        <div class="admin-cancel-feedback" id="adminCancelFeedback" style="display: none;"></div>
+
+        <div class="admin-cancel-actions">
+          <button type="button" class="btn-cancel-modal btn-keep-order" id="btnAdminKeepOrder">Keep Order</button>
+          <button type="button" class="btn-cancel-modal btn-cancel-only" id="btnAdminCancelOnly">Cancel Order</button>
+          <button type="button" class="btn-cancel-modal btn-cancel-email" id="btnAdminCancelAndEmail">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <span>Cancel Order & Send Email</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Help Centre Reply via Email Modal -->
+  <div class="admin-modal-overlay" id="adminReplyModalOverlay" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="adminReplyModalTitle">
+    <div class="admin-modal-card admin-reply-modal-card" id="adminReplyModalCard">
+      <div class="admin-modal-header">
+        <h3 id="adminReplyModalTitle">Reply via Email</h3>
+        <button type="button" class="admin-modal-close" id="adminReplyModalCloseBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="admin-modal-body">
+        <form class="admin-reply-form" id="adminReplyForm" onsubmit="return false;">
+          <div class="admin-reply-field">
+            <label for="adminReplyRecipient">Recipient <span class="admin-reply-req">*</span></label>
+            <input type="email" id="adminReplyRecipient" name="recipient" class="admin-reply-input" placeholder="customer@example.com" required>
+          </div>
+          <div class="admin-reply-field">
+            <label for="adminReplySubject">Subject <span class="admin-reply-req">*</span></label>
+            <input type="text" id="adminReplySubject" name="subject" class="admin-reply-input" placeholder="Subject" required>
+          </div>
+          <div class="admin-reply-field">
+            <label for="adminReplyMessage">Message Draft <span class="admin-reply-req">*</span></label>
+            <textarea id="adminReplyMessage" name="message" class="admin-reply-textarea" rows="7" placeholder="Type your reply to the customer..."></textarea>
+          </div>
+          <div class="admin-reply-notice">
+            <svg class="admin-reply-notice-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <span>Email will be sent directly from <strong>designerjayashree9@gmail.com</strong> to the customer.</span>
+          </div>
+          <div class="admin-reply-feedback" id="adminReplyFeedback" style="display: none;"></div>
+          <div class="admin-reply-actions">
+            <button type="button" class="admin-reply-cancel-btn" id="adminReplyCancelBtn">Cancel</button>
+            <button type="button" class="admin-reply-update-only-btn" id="adminReplyUpdateOnlyBtn" style="display: none;">Update Status</button>
+            <button type="button" class="admin-reply-gmail-btn" id="adminReplySendGmailBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1-0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <span>Send Mail</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="brand">Jayashree</div>
+        <div class="sub">Fashion Designer</div>
+        <p>Jayashree is a fashion designer creating simple and well-designed clothes for women, kids and special
+          occasions.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="#/" data-link="#/">Home</a></li>
+          <li><a href="#/customisation" data-link="#/customisation">Customisation</a></li>
+          <li><a href="#/login" class="footer-auth-link" id="footerAuthLink">Login / Sign Up</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Catalogue</h5>
+        <ul id="footerCatalogueList">
+          <li><a href="#/women" data-link="#/women">Women's Wear</a></li>
+          <li><a href="#/kids" data-link="#/kids">Kids' Wear</a></li>
+          <li><a href="#/bridal" data-link="#/bridal">Bridal Wear</a></li>
+          <li><a href="#/ethnic" data-link="#/ethnic">Ethnic Wear</a></li>
+          <li><a href="#/western" data-link="#/western">Western Wear</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="tel:+919177976293">+91 9177976293</a></li>
+          <li><a href="mailto:designerjayashree9@gmail.com">designerjayashree9@gmail.com</a></li>
+          <li><a href="https://www.instagram.com/sweet_y7673?stkn=MWJsczkzMWcyZW8yYQ%3D%3D&utm_source=ig_contact_invite" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Jayashree — All Rights Reserved</div>
+    </div>
+  </footer>
+  <!-- Customer Authentication Screen (Login / Sign Up) -->
+  <div class="auth-modal-overlay" id="authModalOverlay" role="dialog" aria-modal="true" aria-labelledby="authHeading">
+    <div class="auth-modal" id="authModalCard">
+      <button type="button" class="auth-close" id="authCloseBtn" aria-label="Close authentication screen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <!-- Authenticated Profile View (when signed in) -->
+      <div class="auth-user-view" id="authUserView" style="display: none;">
+        <div class="auth-user-badge">
+          <span id="authUserInitials">J</span>
+        </div>
+        <h2 class="auth-heading">Your Account</h2>
+        <p class="auth-sub" id="authUserEmail">user@example.com</p>
+
+        <!-- Customer Account Hub Navigation: 3 Options -->
+        <div class="customer-account-hub" id="customerAccountHub">
+          <div class="customer-account-options-list">
+            <!-- Option 1: Orders -->
+            <button type="button" class="customer-account-option-card" id="btnCustomerHubOrders">
+              <div class="customer-account-option-left">
+                <div class="customer-account-option-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <path d="M16 10a4 4 0 0 1-8 0"/>
+                  </svg>
+                </div>
+                <div class="customer-account-option-info">
+                  <span class="customer-account-option-title">Orders</span>
+                  <span class="customer-account-option-sub">Track active orders & history</span>
+                </div>
+              </div>
+              <div class="customer-account-option-right">
+                <span class="customer-account-tab-badge" id="customerOrdersCountBadge">0</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </div>
+            </button>
+
+            <!-- Option 2: Customisation -->
+            <button type="button" class="customer-account-option-card" id="btnCustomerHubCustomisation">
+              <div class="customer-account-option-left">
+                <div class="customer-account-option-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20h9"/>
+                    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                  </svg>
+                </div>
+                <div class="customer-account-option-info">
+                  <span class="customer-account-option-title">Customisation</span>
+                  <span class="customer-account-option-sub">View tailoring & design requests</span>
+                </div>
+              </div>
+              <div class="customer-account-option-right">
+                <span class="customer-account-tab-badge" id="customerCustomisationCountBadge">0</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </div>
+            </button>
+
+            <!-- Option 3: Help Requests -->
+            <button type="button" class="customer-account-option-card" id="btnCustomerHubHelp">
+              <div class="customer-account-option-left">
+                <div class="customer-account-option-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                  </svg>
+                </div>
+                <div class="customer-account-option-info">
+                  <span class="customer-account-option-title">Help Requests</span>
+                  <span class="customer-account-option-sub">Queries sent to Help Centre</span>
+                </div>
+              </div>
+              <div class="customer-account-option-right">
+                <span class="customer-account-tab-badge" id="customerHelpCountBadge">0</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sub-View: Orders -->
+        <div class="customer-account-subview" id="customerSubViewOrders" style="display: none;">
+          <div class="customer-subview-header">
+            <button type="button" class="customer-subview-back-btn" id="btnBackFromOrders" aria-label="Back to account menu">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+              <span>Back</span>
+            </button>
+            <h3 class="customer-subview-title">Orders</h3>
+            <span class="customer-subview-badge" id="subviewOrdersBadge">0 Orders</span>
+          </div>
+          <div class="customer-my-orders-section" id="customerMyOrdersSection">
+            <div class="customer-my-orders-list" id="customerMyOrdersList">
+              <!-- Dynamically populated customer orders with Upcoming Orders and Order History -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-View: Customisation -->
+        <div class="customer-account-subview" id="customerSubViewCustomisation" style="display: none;">
+          <div class="customer-subview-header">
+            <button type="button" class="customer-subview-back-btn" id="btnBackFromCustomisation" aria-label="Back to account menu">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+              <span>Back</span>
+            </button>
+            <h3 class="customer-subview-title">Customisation</h3>
+            <span class="customer-subview-badge" id="subviewCustomisationBadge">0 Requests</span>
+          </div>
+          <div class="customer-customisation-section" id="customerCustomisationSection">
+            <div class="customer-customisation-list" id="customerCustomisationList">
+              <!-- Dynamically populated customer customisation history -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-View: Help Requests -->
+        <div class="customer-account-subview" id="customerSubViewHelp" style="display: none;">
+          <div class="customer-subview-header">
+            <button type="button" class="customer-subview-back-btn" id="btnBackFromHelp" aria-label="Back to account menu">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+              <span>Back</span>
+            </button>
+            <h3 class="customer-subview-title">Help Requests</h3>
+            <span class="customer-subview-badge" id="subviewHelpBadge">0 Queries</span>
+          </div>
+          <div class="customer-help-section" id="customerHelpSection">
+            <div class="customer-help-list" id="customerHelpList">
+              <!-- Dynamically populated customer help requests -->
+            </div>
+          </div>
+        </div>
+
+        <div class="auth-user-actions" id="authUserActions" style="margin-top: 18px;">
+          <button type="button" class="btn-card btn-card-primary" id="authSignOutBtn" style="width: 100%;">Sign Out</button>
+        </div>
+      </div>
+      <!-- Main Login / Sign Up Form View -->
+      <div class="auth-form-view" id="authFormView">
+        <!-- Segmented Tab Switcher (Login vs Sign Up) -->
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" id="authTabLogin" role="tab" aria-selected="true" data-mode="login">Login</button>
+          <button type="button" class="auth-tab" id="authTabSignUp" role="tab" aria-selected="false" data-mode="signup">Sign Up</button>
+        </div>
+        <div class="auth-header">
+          <h2 class="auth-heading" id="authHeading">Welcome Back</h2>
+        </div>
+        <!-- Social Login / Sign Up Options -->
+        <div class="auth-social-list">
+          <button type="button" class="auth-social-btn" data-provider="Google">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.34 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.98 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.34 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
+            </svg>
+            <span>Continue with Google</span>
+          </button>
+        </div>
+        <div class="auth-feedback" id="authFeedback" style="display: none; margin-top: 14px;"></div>
+        <!-- Dynamic Switcher -->
+        <div class="auth-footer-switch" id="authFooterSwitch">
+          <span id="authSwitchPrompt">Don't have an account?</span>
+          <button type="button" id="authSwitchAction" class="auth-toggle-link">Sign Up</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Delivery Details & Order Checkout Modal -->
+  <div class="checkout-modal-overlay" id="checkoutModalOverlay" role="dialog" aria-modal="true" aria-labelledby="checkoutHeading">
+    <div class="checkout-modal" id="checkoutModal">
+      <button type="button" class="checkout-close" id="checkoutCloseBtn" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <!-- View 1: Delivery Details Form & Order Summary -->
+      <div class="checkout-view" id="checkoutDeliveryView">
+        <div class="checkout-header">
+          <h2 class="checkout-heading" id="checkoutHeading">Delivery Details</h2>
+          <p class="checkout-sub">Enter your address and contact details to complete your order.</p>
+        </div>
+
+        <!-- Product Preview Bar -->
+        <div class="checkout-product-badge" id="checkoutProductBadge">
+          <div class="checkout-badge-info">
+            <span class="checkout-badge-name" id="badgeProductName">Design</span>
+            <span class="checkout-badge-meta">Size: <strong id="badgeProductSize">-</strong></span>
+          </div>
+          <div class="checkout-badge-price" id="badgeProductPrice">₹0</div>
+        </div>
+
+        <form id="checkoutDeliveryForm" class="checkout-form" novalidate>
+          <div class="checkout-form-grid">
+            <!-- 1. State / UT Dropdown -->
+            <div class="checkout-field" id="wrap-deliveryState">
+              <label for="deliveryState">State *</label>
+              <select id="deliveryState" name="state" class="checkout-select" autocomplete="address-level1">
+                <option value="">Select your state</option>
+                <option value="Andhra Pradesh">Andhra Pradesh</option>
+                <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                <option value="Assam">Assam</option>
+                <option value="Bihar">Bihar</option>
+                <option value="Chhattisgarh">Chhattisgarh</option>
+                <option value="Goa">Goa</option>
+                <option value="Gujarat">Gujarat</option>
+                <option value="Haryana">Haryana</option>
+                <option value="Himachal Pradesh">Himachal Pradesh</option>
+                <option value="Jharkhand">Jharkhand</option>
+                <option value="Karnataka">Karnataka</option>
+                <option value="Kerala">Kerala</option>
+                <option value="Madhya Pradesh">Madhya Pradesh</option>
+                <option value="Maharashtra">Maharashtra</option>
+                <option value="Manipur">Manipur</option>
+                <option value="Meghalaya">Meghalaya</option>
+                <option value="Mizoram">Mizoram</option>
+                <option value="Nagaland">Nagaland</option>
+                <option value="Odisha">Odisha</option>
+                <option value="Punjab">Punjab</option>
+                <option value="Rajasthan">Rajasthan</option>
+                <option value="Sikkim">Sikkim</option>
+                <option value="Tamil Nadu">Tamil Nadu</option>
+                <option value="Telangana">Telangana</option>
+                <option value="Tripura">Tripura</option>
+                <option value="Uttar Pradesh">Uttar Pradesh</option>
+                <option value="Uttarakhand">Uttarakhand</option>
+                <option value="West Bengal">West Bengal</option>
+                <option value="Andaman and Nicobar Islands">Andaman and Nicobar Islands</option>
+                <option value="Chandigarh">Chandigarh</option>
+                <option value="Dadra and Nagar Haveli and Daman and Diu">Dadra and Nagar Haveli and Daman and Diu</option>
+                <option value="Delhi">Delhi</option>
+                <option value="Jammu and Kashmir">Jammu and Kashmir</option>
+                <option value="Ladakh">Ladakh</option>
+                <option value="Lakshadweep">Lakshadweep</option>
+                <option value="Puducherry">Puducherry</option>
+              </select>
+              <div class="field-error-msg" id="err-deliveryState">State is required.</div>
+            </div>
+
+            <!-- 2. District Dropdown -->
+            <div class="checkout-field" id="wrap-deliveryDistrict">
+              <label for="deliveryDistrict">District *</label>
+              <select id="deliveryDistrict" name="district" class="checkout-select" disabled>
+                <option value="">Select your district</option>
+              </select>
+              <div class="field-error-msg" id="err-deliveryDistrict">District is required.</div>
+            </div>
+
+            <!-- 3. City / Town / Location (Manual Input) -->
+            <div class="checkout-field" id="wrap-deliveryCity">
+              <label for="deliveryCity">City / Town / Location *</label>
+              <input type="text" id="deliveryCity" name="city" placeholder="Enter your city / town / location" autocomplete="address-level2">
+              <div class="field-error-msg" id="err-deliveryCity">City / Town / Location is required.</div>
+            </div>
+
+            <!-- 4. PIN Code -->
+            <div class="checkout-field" id="wrap-deliveryPin">
+              <label for="deliveryPin">PIN Code *</label>
+              <input type="text" id="deliveryPin" name="pinCode" placeholder="Enter PIN code" maxlength="6" inputmode="numeric">
+              <div class="field-error-msg" id="err-deliveryPin">Valid 6-digit PIN code required.</div>
+            </div>
+
+            <!-- 5. Area / Locality -->
+            <div class="checkout-field" id="wrap-deliveryArea">
+              <label for="deliveryArea">Area *</label>
+              <input type="text" id="deliveryArea" name="area" placeholder="Enter your area">
+              <div class="field-error-msg" id="err-deliveryArea">Area is required.</div>
+            </div>
+
+            <!-- 6. Email Address -->
+            <div class="checkout-field" id="wrap-deliveryEmail">
+              <label for="deliveryEmail">Email Address *</label>
+              <input type="email" id="deliveryEmail" name="email" placeholder="Enter your email address" autocomplete="email">
+              <div class="field-error-msg" id="err-deliveryEmail">Valid email address required.</div>
+            </div>
+
+            <!-- 7. Full Address -->
+            <div class="checkout-field full" id="wrap-deliveryAddress">
+              <label for="deliveryAddress">Full Address *</label>
+              <input type="text" id="deliveryAddress" name="fullAddress" placeholder="Enter your full delivery address" autocomplete="street-address">
+              <div class="field-error-msg" id="err-deliveryAddress">Full address is required.</div>
+            </div>
+
+            <!-- Delivery Estimate Reserved Slot (keeps modal height constant before & after estimate appears) -->
+            <div class="checkout-delivery-slot full" id="checkoutDeliverySlot">
+              <div class="checkout-logistics-card" id="checkoutLogisticsCard" style="display: none;">
+                <div class="logistics-card-origin">
+                  <span class="logistics-origin-dot"></span>
+                  <span>Estimated delivery: <strong id="logisticsDeliveryDate" style="color: var(--espresso);">16–18 October 2026</strong></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment Method Selection -->
+          <div class="checkout-payment-section">
+            <div class="checkout-payment-heading">
+              <span class="checkout-payment-title">Payment Method *</span>
+            </div>
+            <div class="checkout-payment-options">
+              <label class="checkout-payment-card active" id="labelPaymentCod">
+                <input type="radio" name="checkoutPaymentMethod" id="paymentMethodCod" value="cod" class="checkout-payment-radio" checked>
+                <div class="checkout-payment-card-content">
+                  <div class="checkout-payment-card-top">
+                    <span class="checkout-payment-name">Cash on Delivery</span>
+                    <span class="checkout-payment-custom-radio"></span>
+                  </div>
+                  <span class="checkout-payment-desc">Pay with cash when your outfit arrives at your doorstep.</span>
+                </div>
+              </label>
+              <label class="checkout-payment-card disabled" id="labelPaymentOnline" aria-disabled="true">
+                <input type="radio" name="checkoutPaymentMethod" id="paymentMethodOnline" value="online" class="checkout-payment-radio" disabled>
+                <div class="checkout-payment-card-content">
+                  <div class="checkout-payment-card-top">
+                    <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                      <span class="checkout-payment-name">Online Payment</span>
+                      <span class="checkout-payment-badge">Rolling Out Soon</span>
+                    </div>
+                  </div>
+                  <span class="checkout-payment-desc">UPI, Cards &amp; NetBanking will roll out soon. Please use Cash on Delivery.</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Order Summary Section (Section 5 requirement) -->
+          <div class="checkout-summary-card" id="checkoutSummaryCard" style="display: none;">
+            <div class="checkout-summary-header">
+              <span class="checkout-summary-title">Order Summary</span>
+              <span class="checkout-estimate-tag">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="1" y="3" width="15" height="13"></rect>
+                  <polygon points="16 8 20 8 23 11 23 16 16 16 8"></polygon>
+                  <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                  <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                </svg>
+                Estimated delivery: <strong id="summaryEstimate">16–18 October 2026</strong>
+              </span>
+            </div>
+            <div class="checkout-summary-row">
+              <span>Product name:</span>
+              <strong id="summaryProductName">Product</strong>
+            </div>
+            <div class="checkout-summary-row">
+              <span>Selected size:</span>
+              <strong id="summarySize">-</strong>
+            </div>
+            <div class="checkout-summary-row">
+              <span>Delivery address:</span>
+              <span class="summary-val-truncate" id="summaryAddress">Pending address details</span>
+            </div>
+            <div class="checkout-summary-row">
+              <span>Email address:</span>
+              <span class="summary-val-truncate" id="summaryEmail">Pending email</span>
+            </div>
+            <div class="checkout-summary-row total-row">
+              <span>Price:</span>
+              <strong id="summaryPrice">₹0</strong>
+            </div>
+          </div>
+
+          <button type="submit" class="checkout-submit-btn" id="checkoutSubmitBtn">
+            <span>Buy Now</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- View 2: Payment Success / Order Confirmation -->
+      <div class="checkout-view" id="checkoutSuccessView" style="display: none;">
+        <div class="checkout-success-wrap">
+          <div class="checkout-success-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <h2 class="checkout-success-title">Order confirmed!</h2>
+          <p class="checkout-success-sub">Your payment was successful.</p>
+
+          <div class="checkout-success-email-notice" id="confirmEmailNoticeBox">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;color:#2E7D32;">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1-0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <div style="flex:1;">
+              <span>Order confirmation sent to: <strong id="confirmEmailDisplay">customer@example.com</strong></span>
+            </div>
+          </div>
+
+          <div class="checkout-estimate-banner">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="1" y="3" width="15" height="13"></rect>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 8"></polygon>
+              <circle cx="5.5" cy="18.5" r="2.5"></circle>
+              <circle cx="18.5" cy="18.5" r="2.5"></circle>
+            </svg>
+            <span>Estimated delivery: <strong id="confirmEstimate">16–18 October 2026</strong></span>
+          </div>
+
+          <div class="checkout-success-details">
+            <div class="checkout-detail-row">
+              <span class="detail-label">Order Ref</span>
+              <span class="detail-val" id="confirmOrderId">#JF-000000</span>
+            </div>
+            <div class="checkout-detail-row">
+              <span class="detail-label">Product</span>
+              <span class="detail-val" id="confirmProduct">-</span>
+            </div>
+            <div class="checkout-detail-row">
+              <span class="detail-label">Size</span>
+              <span class="detail-val" id="confirmSize">-</span>
+            </div>
+            <div class="checkout-detail-row">
+              <span class="detail-label">Amount</span>
+              <span class="detail-val" id="confirmAmount">-</span>
+            </div>
+            <div class="checkout-detail-row">
+              <span class="detail-label">Delivery Address</span>
+              <span class="detail-val" id="confirmAddress">-</span>
+            </div>
+            <div class="checkout-detail-row" id="confirmPaymentRow">
+              <span class="detail-label">Payment</span>
+              <span class="detail-val" id="confirmPaymentMethod">-</span>
+            </div>
+          </div>
+
+          <div class="checkout-refund-timeframe-box" id="confirmRefundTimeframeBox" style="display: none;">
+            <div class="checkout-refund-timeframe-content">
+              <svg class="checkout-refund-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+              <span class="checkout-refund-text" id="confirmRefundTimeframeText"></span>
+            </div>
+          </div>
+
+          <button type="button" class="checkout-submit-btn" id="confirmCloseBtn">
+            Continue Shopping
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="category-popup-overlay" id="categoryPopupOverlay" role="dialog" aria-modal="true"
+    aria-labelledby="popupHeading">
+    <div class="category-popup">
+      <button type="button" class="popup-close" id="popupClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg></button>
+      <h2 class="popup-heading" id="popupHeading">View Collection</h2>
+      <p class="popup-sub">Choose a category to explore our designs.</p>
+      <div class="popup-categories">
+        <a href="#/women" class="popup-cat" data-route="#/women"><span>Women</span><span class="arrow">→</span></a>
+        <a href="#/kids" class="popup-cat" data-route="#/kids"><span>Kids</span><span class="arrow">→</span></a>
+        <a href="#/bridal" class="popup-cat" data-route="#/bridal"><span>Bridal</span><span class="arrow">→</span></a>
+        <a href="#/ethnic" class="popup-cat" data-route="#/ethnic"><span>Ethnic</span><span class="arrow">→</span></a>
+        <a href="#/western" class="popup-cat" data-route="#/western"><span>Western</span><span
+            class="arrow">→</span></a>
+      </div>
+    </div>
+  </div>
+  <!-- Jayashree Rule-Based Fashion Chatbot -->
+  <button type="button" class="chatbot-launcher-btn" id="chatbotLauncherBtn" aria-label="Open fashion assistance chat" title="Chat with Jayashree AI">
+    <img src="Homepage Images/chatbot-robo.png" alt="Jayashree AI" class="chatbot-launcher-robo chatbot-icon-msg" />
+    <svg class="chatbot-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+      <line x1="18" y1="6" x2="6" y2="18"></line>
+      <line x1="6" y1="6" x2="18" y2="18"></line>
+    </svg>
+    <span class="chatbot-launcher-text">Jayashree AI</span>
+  </button>
+
+  <div class="chatbot-drawer" id="chatbotDrawer" role="dialog" aria-modal="true" aria-labelledby="chatbotHeading" style="display: none;">
+    <div class="chatbot-header">
+      <div class="chatbot-brand-wrap">
+        <div class="chatbot-avatar">
+          <img src="Homepage Images/chatbot-avatar.webp" alt="Jayashree Assistant" class="chatbot-avatar-img" />
+        </div>
+        <div class="chatbot-header-info">
+          <h3 class="chatbot-title" id="chatbotHeading">Jayashree Assistant</h3>
+          <span class="chatbot-status-badge"><span class="status-dot"></span> AI Fashion Assistant</span>
+        </div>
+      </div>
+      <button type="button" class="chatbot-close-btn" id="chatbotCloseBtn" aria-label="Close chatbot window">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="chatbot-body" id="chatbotBody">
+      <div class="chatbot-messages" id="chatbotMessages">
+        <!-- Initial Welcome Message from Jayashree Bot -->
+        <div class="chat-msg bot-msg">
+          <div class="chat-msg-bubble">
+            <p>Welcome to <strong>Jayashree</strong>! 👋</p>
+            <p>I am your fashion catalogue assistant. I can help you with our collections, product prices, sizes, customisation process, and store policies.</p>
+          </div>
+        </div>
+
+        <!-- Suggested Quick Question Chips -->
+        <div class="chatbot-chips-wrap">
+          <div class="chatbot-chips-title">Suggested questions:</div>
+          <div class="chatbot-chips" id="chatbotChips">
+            <button type="button" class="chat-chip" data-question="What bridal lehengas do you have?">👗 Bridal Lehengas</button>
+            <button type="button" class="chat-chip" data-question="What are your product prices?">💰 Product Prices</button>
+            <button type="button" class="chat-chip" data-question="What sizes are available?">📏 Available Sizes</button>
+            <button type="button" class="chat-chip" data-question="How does outfit customisation work?">🧵 Customisation</button>
+            <button type="button" class="chat-chip" data-question="What is your cancellation policy?">⏱️ Cancellation Policy</button>
+            <button type="button" class="chat-chip" data-question="Do you accept cash on delivery?">💳 Payment & COD</button>
+            <button type="button" class="chat-chip" data-question="When will my order be delivered?">🚚 Delivery Time</button>
+            <button type="button" class="chat-chip" data-question="How can I contact Jayashree?">📞 Contact & Instagram</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <form class="chatbot-input-bar" id="chatbotForm">
+      <input type="text" id="chatbotInput" class="chatbot-input" placeholder="Ask about designs, prices, sizes..." maxlength="300" autocomplete="off" />
+      <button type="submit" id="chatbotSendBtn" class="chatbot-send-btn" aria-label="Send message">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
+    </form>
+  </div>
+
+  <!-- External JavaScript Module -->
+  <script type="module" src="/js/script.js"></script>
+</body>
+</html>
