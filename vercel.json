@@ -8,7 +8,7 @@
     },
     {
       "source": "/api/:match*",
-      "destination": "/api/:match*"
+      "destination": "/api/index.py"
     },
     {
       "source": "/(.*)",
